@@ -1,0 +1,12 @@
+{
+  "title": "Ionic Vue Tabs",
+  "description": "A runnable Ionic + Vue sandbox: a mobile-style app with three tabs, a list of tasks that are marked as done with a tap, and a dark mode switch.",
+  "template": "ionic-vue",
+  "tags": [
+    "ionic",
+    "vue",
+    "mobile"
+  ],
+  "mainFilePath": "/index.js",
+  "activeFilePath": "/views/TasksPage.vue"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "ionic-react-example-challenge",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.jsx",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@ionic/react": "^9.1.1",
+    "@ionic/react-router": "^9.1.1",
+    "ionicons": "^8.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.8",
+    "react-router-dom": "^7.18.8"
+  }
+}

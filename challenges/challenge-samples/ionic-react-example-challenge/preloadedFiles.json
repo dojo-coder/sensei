@@ -1,0 +1,15 @@
+{
+  "folders": {
+    "/pages": { "visible": true, "readonly": false }
+  },
+  "files": {
+    "/pages/TasksPage.jsx": { "visible": true, "readonly": false, "redacted": false },
+    "/tasks.js": { "visible": true, "readonly": true, "redacted": false },
+    "/App.jsx": { "visible": true, "readonly": true, "redacted": false },
+    "/pages/AboutPage.jsx": { "visible": true, "readonly": true, "redacted": false },
+    "/pages/SettingsPage.jsx": { "visible": true, "readonly": true, "redacted": false },
+    "/index.jsx": { "visible": false, "readonly": true, "redacted": false },
+    "/theme.css": { "visible": false, "readonly": true, "redacted": false }
+  },
+  "activeFilePath": "/pages/TasksPage.jsx"
+}
