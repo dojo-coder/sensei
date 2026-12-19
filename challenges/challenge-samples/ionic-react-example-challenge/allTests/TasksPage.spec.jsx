@@ -58,4 +58,19 @@ describe('TasksPage', () => {
 
     expect(notes()).toEqual(['Done', 'To do', 'Done', 'To do']);
   });
+
+  test('several clicks add up: each task keeps its own state', async () => {
+    await renderTasks();
+
+    fireEvent.click(screen.getByText('Build the tasks list'));
+    fireEvent.click(screen.getByText('Try the dark mode'));
+
+    expect(notes()).toEqual(['Done', 'Done', 'Done', 'To do']);
+    expect(screen.getByTestId('summary')).toHaveTextContent('3 of 4 done');
+
+    fireEvent.click(screen.getByText('Build the tasks list'));
+
+    expect(notes()).toEqual(['Done', 'To do', 'Done', 'To do']);
+    expect(screen.getByTestId('summary')).toHaveTextContent('2 of 4 done');
+  });
 });

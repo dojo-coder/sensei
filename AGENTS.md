@@ -1148,7 +1148,7 @@ Key layout rules for Solidity challenges:
 
 - Use `import { render, screen, fireEvent } from '@testing-library/react';`
 - Import the page from `'./pages/PageName'` (Vitest auto-resolves `.jsx` / `.tsx`)
-- Ionic components finish loading a moment after the first render: the FIRST query of every test must wait, with `await screen.findByText(...)` or `await screen.findByTestId(...)`. After it, `getBy...` queries work
+- Ionic components finish loading a moment after the first render, each on its own, and a `findBy...` query waits only for the element it names. Wait for what the test reads: `await screen.findByText(...)` for a row of a list before reading the list, another `findBy...` or `await waitFor(() => expect(...))` for anything else that loads separately
 - Query by text or `data-testid`, or by tag with `document.querySelectorAll('ion-item')` (`IonItem` is rendered as `<ion-item>`). Do NOT query by role: it is not reliable for Ionic components
 - Click with `fireEvent.click(...)`; send an Ionic event with `fireEvent(element, new CustomEvent('ionChange', { detail: { checked: true } }))`
 - Vitest globals (`describe`, `test`, `expect`) are auto-injected via the template's `vitest.config`

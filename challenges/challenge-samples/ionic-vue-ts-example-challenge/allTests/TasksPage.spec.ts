@@ -52,4 +52,20 @@ describe('TasksPage', () => {
 
     expect(notes).toEqual(['Done', 'To do', 'Done', 'To do']);
   });
+
+  test('several clicks add up: each task keeps its own state', async () => {
+    const wrapper = mount(TasksPage);
+    const notes = (): string[] => wrapper.findAll('ion-item ion-note').map((note) => note.text());
+
+    await wrapper.findAll('ion-item')[1].trigger('click');
+    await wrapper.findAll('ion-item')[2].trigger('click');
+
+    expect(notes()).toEqual(['Done', 'Done', 'Done', 'To do']);
+    expect(wrapper.find('[data-testid="summary"]').text()).toBe('3 of 4 done');
+
+    await wrapper.findAll('ion-item')[1].trigger('click');
+
+    expect(notes()).toEqual(['Done', 'To do', 'Done', 'To do']);
+    expect(wrapper.find('[data-testid="summary"]').text()).toBe('2 of 4 done');
+  });
 });
