@@ -1,0 +1,15 @@
+{
+  "folders": {
+    "/pages": { "visible": true, "readonly": false }
+  },
+  "files": {
+    "/pages/TasksPage.tsx": { "visible": true, "readonly": false, "redacted": false },
+    "/tasks.ts": { "visible": true, "readonly": true, "redacted": false },
+    "/App.tsx": { "visible": true, "readonly": true, "redacted": false },
+    "/pages/AboutPage.tsx": { "visible": true, "readonly": true, "redacted": false },
+    "/pages/SettingsPage.tsx": { "visible": true, "readonly": true, "redacted": false },
+    "/index.tsx": { "visible": false, "readonly": true, "redacted": false },
+    "/theme.css": { "visible": false, "readonly": true, "redacted": false }
+  },
+  "activeFilePath": "/pages/TasksPage.tsx"
+}

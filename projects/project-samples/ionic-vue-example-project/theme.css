@@ -1,0 +1,14 @@
+/*
+ * The preview pane can be much wider than a phone. Pages wrap their content in
+ * `.page-content`, so it stays readable on a wide screen and still fills a
+ * narrow one.
+ */
+.page-content {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.task-done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}

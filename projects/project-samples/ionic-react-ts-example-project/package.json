@@ -1,0 +1,27 @@
+{
+  "name": "ionic-react-ts-tabs",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ionic/react": "9.1.1",
+    "@ionic/react-router": "9.1.1",
+    "ionicons": "8.1.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "7.18.8",
+    "react-router-dom": "7.18.8"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "5.0.4",
+    "vite": "6.0.7",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.3.3"
+  }
+}

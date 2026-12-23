@@ -1,0 +1,13 @@
+{
+  "title": "Ionic React TypeScript Tabs",
+  "description": "A runnable Ionic + React + TypeScript sandbox: a mobile-style app with three tabs, a list of tasks that are marked as done with a tap, and a dark mode switch.",
+  "template": "ionic-react-ts",
+  "tags": [
+    "ionic",
+    "react",
+    "typescript",
+    "mobile"
+  ],
+  "mainFilePath": "/index.tsx",
+  "activeFilePath": "/pages/TasksPage.tsx"
+}

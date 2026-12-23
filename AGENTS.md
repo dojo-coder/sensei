@@ -150,6 +150,15 @@ Mobile templates run React Native components (`View`, `Text`, `StyleSheet`, `Pre
 
 Sample challenges live under `challenges/challenge-samples/react-native-example-challenge/` and `challenges/challenge-samples/react-native-ts-example-challenge/`. Copy their `package.json` when bootstrapping a new mobile challenge — they ship `react`, `react-dom`, `react-native-web`, plus the TS variant's `@types/react-native` + `typescript`.
 
+Ionic templates build a mobile-style app from [Ionic](https://ionicframework.com/)'s web components (tabs, lists, toggles), with Vue or React underneath. An Ionic app is a web app, so it runs in the browser preview as it is. **Only web code runs** in the preview and in the tests: never use Capacitor native plugins (camera, file system, push notifications) and never add `@capacitor/*` packages. The starter is an app with three tabs (a list of tasks, settings, about); the preview pane is often wider than a phone, so page content goes inside the `.page-content` class from `theme.css`.
+
+- **ionic-vue**: Ionic + Vue 3 in JavaScript, Vitest + @vue/test-utils. Pages are single-file components in `views/` with `<ion-page>` as root; routes come from `createRouter` of `@ionic/vue-router` in `router.js`; the tab bar is `views/TabsPage.vue`.
+- **ionic-vue-ts**: Same as above with TypeScript (`<script setup lang="ts">`, `router.ts`). Event types come from `@ionic/vue` (`ToggleCustomEvent`, `InputCustomEvent`).
+- **ionic-react**: Ionic + React in JavaScript, Vitest + @testing-library/react. Pages are function components in `pages/` with `IonPage` as root; `App.jsx` holds `IonReactRouter`, `IonTabs`, the routes and the tab bar. Routing is React Router 7: `<Route path="/tasks" element={<TasksPage />} />` directly inside `IonRouterOutlet`.
+- **ionic-react-ts**: Same as above with TypeScript. Event types come from `@ionic/react`.
+
+Sample challenges live under `challenges/challenge-samples/ionic-vue-example-challenge/`, `ionic-vue-ts-example-challenge/`, `ionic-react-example-challenge/` and `ionic-react-ts-example-challenge/`. Copy their `package.json` when bootstrapping a new Ionic challenge: Ionic, its router, the icons and the framework are dependencies of the challenge, not of the test image.
+
 ### Challenge Structure
 
 All challenges follow this standardized structure:
@@ -608,7 +617,7 @@ Words like "write the tests", "test the user's tests", "mutation testing" or "th
 - Currently supports full-stack templates: nextjs, nextjs_ts, astro, astro_ts, sveltekit, sveltekit_ts, remix, remix_ts
 - Currently supports backend templates: nestjs, fastify, hono
 - Currently supports database templates: pglite, sqlite
-- Currently supports mobile templates: react-native, react-native-ts
+- Currently supports mobile templates: react-native, react-native-ts, ionic-vue, ionic-vue-ts, ionic-react, ionic-react-ts
 
 ### 3. Export Content Generation
 
@@ -654,6 +663,10 @@ When creating browser, full-stack, or mobile challenges, copy `package.json` fro
    **Mobile:**
    - **React Native**: Copy from `challenges/challenge-samples/react-native-example-challenge/package.json`
    - **React Native TypeScript**: Copy from `challenges/challenge-samples/react-native-ts-example-challenge/package.json`
+   - **Ionic Vue**: Copy from `challenges/challenge-samples/ionic-vue-example-challenge/package.json`
+   - **Ionic Vue TypeScript**: Copy from `challenges/challenge-samples/ionic-vue-ts-example-challenge/package.json`
+   - **Ionic React**: Copy from `challenges/challenge-samples/ionic-react-example-challenge/package.json`
+   - **Ionic React TypeScript**: Copy from `challenges/challenge-samples/ionic-react-ts-example-challenge/package.json`
 
    **Backend & Database — no package.json needed:**
    - **NestJS** (`challenges/challenge-samples/nestjs-example-challenge`) — deps in Docker image
@@ -1119,6 +1132,28 @@ Key layout rules for Solidity challenges:
 - Test file extension: `.spec.jsx` for `react-native`, `.spec.tsx` for `react-native-ts`
 - Use descriptive test names: `"renders 'Hello, World!'"`, `"increments count when pressing the button"`
 
+**Ionic Vue / Ionic Vue TypeScript (Mobile)**:
+
+- Use `import { mount } from '@vue/test-utils';` (the image has no `@testing-library/vue`)
+- Import the page from `'./views/PageName.vue'`; test files sit at the root of the challenge
+- Mount the page itself: `const wrapper = mount(TasksPage);`
+- Find Ionic elements by tag (`wrapper.findAll('ion-item')`) or by `data-testid`
+- Read the text of a row from its `ion-item` or `ion-note`, or from a plain element. Do NOT read the text of an `ion-label`: it reports it only after Ionic finished loading, later than the test reads it
+- Click with `await wrapper.find('ion-item').trigger('click')`; send an Ionic event with `await wrapper.find('ion-toggle').trigger('ionChange', { detail: { checked: true } })`
+- To test navigation, mount `App` with `global: { plugins: [IonicVue, router] }`, where the router uses `createMemoryHistory` from `@ionic/vue-router`, then `await flushPromises()`
+- Vitest globals (`describe`, `test`, `expect`) are auto-injected; jest-dom matchers are available on `wrapper.element`
+- Test file extension: `.spec.js` for `ionic-vue`, `.spec.ts` for `ionic-vue-ts`
+
+**Ionic React / Ionic React TypeScript (Mobile)**:
+
+- Use `import { render, screen, fireEvent } from '@testing-library/react';`
+- Import the page from `'./pages/PageName'` (Vitest auto-resolves `.jsx` / `.tsx`)
+- Ionic components finish loading a moment after the first render, each on its own, and a `findBy...` query waits only for the element it names. Wait for what the test reads: `await screen.findByText(...)` for a row of a list before reading the list, another `findBy...` or `await waitFor(() => expect(...))` for anything else that loads separately
+- Query by text or `data-testid`, or by tag with `document.querySelectorAll('ion-item')` (`IonItem` is rendered as `<ion-item>`). Do NOT query by role: it is not reliable for Ionic components
+- Click with `fireEvent.click(...)`; send an Ionic event with `fireEvent(element, new CustomEvent('ionChange', { detail: { checked: true } }))`
+- Vitest globals (`describe`, `test`, `expect`) are auto-injected via the template's `vitest.config`
+- Test file extension: `.spec.jsx` for `ionic-react`, `.spec.tsx` for `ionic-react-ts`
+
 **Rust (Terminal)**:
 
 - Use `#[cfg(test)]` module with `use crate::app::function_name as alias;`
@@ -1306,6 +1341,12 @@ import App from "./App"; // Vitest auto-resolves .jsx / .tsx
 // Source / test files import RN primitives from 'react-native' (Vite aliases to 'react-native-web' at build/test time)
 import { View, Text } from 'react-native';
 
+// Ionic Vue / Ionic Vue TS
+import TasksPage from "./views/TasksPage.vue";
+
+// Ionic React / Ionic React TS
+import TasksPage from "./pages/TasksPage"; // Vitest auto-resolves .jsx / .tsx
+
 // SolidJS / SolidJS TS
 import App from "./App"; // Vitest auto-resolves .jsx / .tsx
 
@@ -1475,7 +1516,7 @@ Rules for structure checks:
 
 ### Browser Challenge Styling
 
-When generating browser challenges (Vue.js, Vue.js TypeScript, React.js, React.js TypeScript, Svelte, VanillaJS, VanillaTS, Angular, SolidJS, SolidJS TypeScript), full-stack challenges (Next.js, Next.js TS, Astro, Astro TS, SvelteKit, SvelteKit TS, Remix, Remix TS), and mobile challenges (React Native, React Native TypeScript) always ensure the UI is elegant and modern:
+When generating browser challenges (Vue.js, Vue.js TypeScript, React.js, React.js TypeScript, Svelte, VanillaJS, VanillaTS, Angular, SolidJS, SolidJS TypeScript), full-stack challenges (Next.js, Next.js TS, Astro, Astro TS, SvelteKit, SvelteKit TS, Remix, Remix TS), and mobile challenges (React Native, React Native TypeScript, Ionic Vue, Ionic Vue TypeScript, Ionic React, Ionic React TypeScript) always ensure the UI is elegant and modern:
 
 - **Visual Design**: Create custom CSS with cohesive color schemes and professional aesthetics
 - **Typography**: Use appropriate Google Fonts or system fonts for visual appeal
@@ -1490,6 +1531,8 @@ When generating browser challenges (Vue.js, Vue.js TypeScript, React.js, React.j
 **Note**: Avoid generic or plain styling. Each browser challenge should be visually engaging and demonstrate modern web design principles.
 
 **Mobile-specific (React Native, React Native TypeScript)**: Don't use plain CSS — style via `StyleSheet.create({...})` from `'react-native'`. The same style objects must compile unchanged for iOS/Android, so stick to RN style keys (`flex`, `alignItems`, `justifyContent`, `padding`, `fontSize`, `fontWeight`, `color`, `backgroundColor`, etc.) and avoid web-only properties like `gridTemplateColumns`. Use `Flex` layout primitives (`View` with `flexDirection`, `gap`) instead of CSS Grid. Press feedback should be visual via `Pressable`'s `pressed` style callback: `style={({ pressed }) => [styles.btn, pressed && styles.btnPressed]}`.
+
+**Ionic-specific (Ionic Vue, Ionic React and their TypeScript variants)**: Build the screen from Ionic components (`ion-header`, `ion-list`, `ion-item`, `ion-card`, `ion-button`) instead of styling plain `<div>`s, and use Ionic's CSS utility classes (`ion-padding`, `ion-text-center`) and CSS variables (`--ion-color-primary`) for the look. Plain CSS goes in `theme.css`. Keep page content inside the `.page-content` class so it reads well in a wide preview pane, and never depend on native device features.
 
 ### Vue.js Component Structure
 
@@ -1540,6 +1583,7 @@ const increment = () => {
 - Results captured as `.log` files with summary output
 - Browser tests (Vue.js, Vue.js TypeScript, React.js, React.js TypeScript, Svelte, VanillaJS, VanillaTS, Angular) use Jest with @testing-library
 - Mobile tests (React Native, React Native TypeScript) use Vitest with @testing-library/react (RN web maps RN primitives to DOM nodes so the same testing library applies)
+- Ionic tests use Vitest in jsdom: @vue/test-utils for Ionic Vue and Ionic Vue TypeScript, @testing-library/react for Ionic React and Ionic React TypeScript
 
 **Note**: Terminal challenges (nodejs-jest, nodets-jest, python, php, Java, Ruby, Rust, C, C++, C#, Go, solidity) do not require package.json files. **Backend (nestjs, fastify, hono) and database (pglite, sqlite) challenges also skip package.json** — their dependencies are baked into the Docker image and managed via the template seed.
 

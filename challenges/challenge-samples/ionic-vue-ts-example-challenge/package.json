@@ -1,0 +1,23 @@
+{
+  "name": "ionic-vue-ts-example-challenge",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.ts",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@ionic/vue": "^9.1.1",
+    "@ionic/vue-router": "^9.1.1",
+    "ionicons": "^8.1.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.0.7"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  }
+}
